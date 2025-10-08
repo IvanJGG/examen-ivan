@@ -6,37 +6,71 @@ body {
     color: #333;
 }
 
-/* === Header === */
+/* === HEADER === */
 header {
-    background-color: #35c44d; /* color institucional (rojo vino UPAEP) */
+    background: linear-gradient(90deg, #35c44d, #2da443);
     color: white;
-    padding: 20px;
+    padding: 25px 40px;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    border-bottom: 3px solid #ffffff55;
+    animation: fadeInHeader 0.8s ease;
 }
 
+/* Logo */
 header .logo {
-    width: 120px;
+    width: 110px;
+    height: auto;
     display: block;
-    margin: 0 auto 10px;
+    margin: 0 auto 10px auto;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
+header .logo:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Título principal */
+header h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Menú de navegación */
 nav ul {
     list-style: none;
     padding: 0;
-    margin: 10px 0;
+    margin: 15px 0 0 0;
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 40px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 6px;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    background-color: white;
+    color: #2da443;
+    transform: scale(1.05);
+}
+
+/* Animación sutil de aparición del header */
+@keyframes fadeInHeader {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* === Secciones === */
@@ -50,6 +84,11 @@ section {
     padding: 20px;
     margin-bottom: 30px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-3px);
 }
 
 section img {
@@ -62,9 +101,14 @@ section img {
 
 /* === Footer === */
 footer {
-    background-color: #333;
+    background-color: #2da443;
     color: white;
     text-align: center;
-    padding: 15px 0;
-    font-size: 0.9em;
+    padding: 20px 0;
+    font-size: 0.95em;
+    border-top: 3px solid #ffffff55;
+}
+
+footer p {
+    margin: 5px 0;
 }
